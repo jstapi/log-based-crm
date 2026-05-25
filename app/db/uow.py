@@ -1,0 +1,34 @@
+from app.repositories.user import UserRepository
+from app.repositories.refresh_token import RefreshTokenRepository
+from app.repositories.verification_token import VerificationTokenRepository
+from app.repositories.client import ClientRepository
+from app.repositories.deal import DealRepository
+from app.repositories.task import TaskRepository
+from app.repositories.note import NoteRepository  # create if needed
+from sqlalchemy.ext.asyncio import AsyncSession
+
+class UnitOfWork:
+    def __init__(self, session: AsyncSession):
+        self.session = session
+        self.users = UserRepository(session)
+        self.refresh_tokens = RefreshTokenRepository(session)
+        self.verification_tokens = VerificationTokenRepository(session)
+        self.clients = ClientRepository(session)
+        self.deals = DealRepository(session)
+        self.tasks = TaskRepository(session)
+        self.notes = NoteRepository(session)
+        # add others as needed
+
+    async def commit(self):
+        await self.session.commit()
+
+    async def rollback(self):
+        await self.session.rollback()
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, exc_type, exc_val, exc_tb):
+        if exc_type is not None:
+            await self.rollback()
+        await self.session.close()
