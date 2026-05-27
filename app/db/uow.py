@@ -29,6 +29,8 @@ class UnitOfWork:
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
-        if exc_type is not None:
-            await self.rollback()
+        if exc_type is None:
+            await self.session.commit()
+        else:
+            await self.session.rollback()
         await self.session.close()

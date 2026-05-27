@@ -39,8 +39,12 @@ class RefreshRequest(BaseModel):
 class ForgotPasswordRequest(BaseModel):
     email: EmailStr
 
-class ResetPasswordRequest(PasswordMixin, BaseModel):
+class ForgotPasswordResetRequest(BaseModel):
     token: str
+    new_password: str
+
+class ChangePasswordRequest(PasswordMixin, BaseModel):
+    old_password: str
     new_password: str
 
 class VerifyEmailRequest(BaseModel):

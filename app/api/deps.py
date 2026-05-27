@@ -10,6 +10,10 @@ from app.repositories.user import UserRepository
 
 from typing import AsyncGenerator
 
+from app.db.session import AsyncSessionLocal
+from app.db.uow import UnitOfWork
+from typing import AsyncGenerator
+
 async def get_uow() -> AsyncGenerator[UnitOfWork, None]:
     async with AsyncSessionLocal() as session:
         uow = UnitOfWork(session)
