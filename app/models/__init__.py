@@ -7,6 +7,9 @@ from app.models.deal import Deal
 from app.models.task import Task
 from app.models.note import Note
 from app.models.activity import Activity
+from app.models.organization import Organization
+from app.models.organization_member import OrganizationMember
+from app.models.role import Role
 
 __all__ = [
     "Base",
@@ -18,4 +21,7 @@ __all__ = [
     "Task",
     "Note",
     "Activity",
+    "Organization",
+    "Role",
+    "OrganizationMember",
 ]

@@ -4,7 +4,10 @@ from app.repositories.verification_token import VerificationTokenRepository
 from app.repositories.client import ClientRepository
 from app.repositories.deal import DealRepository
 from app.repositories.task import TaskRepository
-from app.repositories.note import NoteRepository  # create if needed
+from app.repositories.note import NoteRepository
+from app.repositories.organization import OrganizationRepository
+from app.repositories.organization_member import OrganizationMemberRepository
+from app.repositories.role import RoleRepository
 from sqlalchemy.ext.asyncio import AsyncSession
 
 class UnitOfWork:
@@ -17,6 +20,9 @@ class UnitOfWork:
         self.deals = DealRepository(session)
         self.tasks = TaskRepository(session)
         self.notes = NoteRepository(session)
+        self.organizations = OrganizationRepository(session)
+        self.roles = RoleRepository(session)
+        self.organization_members = OrganizationMemberRepository(session)
         # add others as needed
 
     async def commit(self):

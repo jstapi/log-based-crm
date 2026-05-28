@@ -24,3 +24,4 @@ class User(Base):
     updated_at = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
     refresh_tokens: Mapped[list["RefreshToken"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    organizations: Mapped[list["OrganizationMember"]] = relationship(back_populates="user", cascade="all, delete-orphan")
