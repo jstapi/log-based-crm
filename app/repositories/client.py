@@ -1,10 +1,7 @@
 from app.models.client import Client
-from app.repositories.base import BaseRepository
+from app.repositories.tenant_aware import TenantAwareRepository
 from sqlalchemy.ext.asyncio import AsyncSession
 
-
-class ClientRepository(BaseRepository[Client]):
+class ClientRepository(TenantAwareRepository[Client]):
     def __init__(self, session: AsyncSession):
         super().__init__(Client, session)
-
-    # Custom methods can be added here, e.g., search

@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime, timezone
+from typing import List
 
 from sqlalchemy import String, Text, DateTime
 from sqlalchemy.dialects.postgresql import UUID
@@ -24,3 +25,8 @@ class Organization(Base):
 
     members = relationship("OrganizationMember", back_populates="organization", cascade="all, delete-orphan")
     roles = relationship("Role", back_populates="organization", cascade="all, delete-orphan")
+
+    clients: Mapped[List["Client"]] = relationship(back_populates="organization", cascade="all, delete-orphan")
+    deals: Mapped[List["Deal"]] = relationship(back_populates="organization", cascade="all, delete-orphan")
+    tasks: Mapped[List["Task"]] = relationship(back_populates="organization", cascade="all, delete-orphan")
+    notes: Mapped[List["Note"]] = relationship(back_populates="organization", cascade="all, delete-orphan")

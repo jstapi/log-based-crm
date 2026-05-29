@@ -43,6 +43,10 @@ class RateLimitException(AppException):
     def __init__(self, detail: str = "Too many requests"):
         super().__init__(detail, status.HTTP_429_TOO_MANY_REQUESTS)
 
+class ForbiddenException(AppException):
+    def __init__(self, detail: str = "Permission denied"):
+        super().__init__(detail, status.HTTP_403_FORBIDDEN)
+
 # ---------------------------------------------------------------
 # FastAPI exception handlers (registered in main.py)
 # ---------------------------------------------------------------

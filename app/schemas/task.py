@@ -14,6 +14,15 @@ class TaskBase(BaseModel):
 class TaskCreate(TaskBase):
     pass
 
+class TaskUpdate(BaseModel):
+    id: UUID
+    title: Optional[str] = None
+    description: Optional[str] = None
+    completed: Optional[bool] = None
+    due_date: Optional[datetime] = None
+    assignee_id: Optional[UUID] = None
+    deal_id: Optional[UUID] = None
+
 class TaskResponse(TaskBase):
     id: UUID
     created_at: datetime
