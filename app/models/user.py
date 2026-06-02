@@ -5,6 +5,7 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 from sqlalchemy.sql import func
+from typing import List
 
 class User(Base):
     __tablename__ = "users"
@@ -20,8 +21,12 @@ class User(Base):
     failed_login_attempts: Mapped[int] = mapped_column(Integer, default=0)
     locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
     refresh_tokens: Mapped[list["RefreshToken"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    verification_tokens: Mapped[List["VerificationToken"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     organizations: Mapped[list["OrganizationMember"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    notes: Mapped[List["Note"]] = relationship(back_populates="author", cascade="all, delete-orphan")
+    activities: Mapped[List["Activity"]] = relationship(back_populates="user", cascade="save-update, merge")
+    tasks: Mapped[List["Task"]] = relationship(back_populates="assignee")
