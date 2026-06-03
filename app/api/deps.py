@@ -16,6 +16,9 @@ from typing import AsyncGenerator
 from app.models.organization import Organization
 from app.models.organization_member import OrganizationMember
 
+from app.services.invite import InviteService
+from app.services.role import RoleService
+
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
 
 async def get_current_user(
@@ -94,3 +97,9 @@ def require_permission(permission: str):
         perm_service = PermissionService(uow)
         await perm_service.require_permission(membership, permission)
     return permission_checker
+
+def get_invite_service(uow: UnitOfWork = Depends(get_uow)) -> InviteService:
+    return InviteService(uow)
+
+def get_role_service(uow: UnitOfWork = Depends(get_uow)) -> RoleService:
+    return RoleService(uow)

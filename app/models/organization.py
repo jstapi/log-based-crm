@@ -31,3 +31,4 @@ class Organization(Base):
     tasks: Mapped[List["Task"]] = relationship(back_populates="organization", cascade="all, delete-orphan")
     notes: Mapped[List["Note"]] = relationship(back_populates="organization", cascade="all, delete-orphan")
     activities: Mapped[List["Activity"]] = relationship(back_populates="organization", cascade="save-update, merge")
+    invites: Mapped[List["Invite"]] = relationship(back_populates="organization", cascade="all, delete-orphan")

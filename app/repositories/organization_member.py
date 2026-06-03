@@ -44,3 +44,8 @@ class OrganizationMemberRepository(BaseRepository[OrganizationMember]):
         )
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
+    
+    async def update_role(
+            self, role_id: UUID, member: OrganizationMember
+    ) -> OrganizationMember:
+        member.role_id = role_id

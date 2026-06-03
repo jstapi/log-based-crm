@@ -8,6 +8,7 @@ from app.repositories.note import NoteRepository
 from app.repositories.organization import OrganizationRepository
 from app.repositories.organization_member import OrganizationMemberRepository
 from app.repositories.role import RoleRepository
+from app.repositories.invite import InviteRepository
 from sqlalchemy.ext.asyncio import AsyncSession
 
 class UnitOfWork:
@@ -23,6 +24,7 @@ class UnitOfWork:
         self.organizations = OrganizationRepository(session)
         self.roles = RoleRepository(session)
         self.organization_members = OrganizationMemberRepository(session)
+        self.invites = InviteRepository(session)
         # add others as needed
 
     async def commit(self):

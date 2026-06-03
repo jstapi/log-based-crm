@@ -10,6 +10,12 @@ class AppException(Exception):
         self.detail = detail
         self.status_code = status_code
 
+# invite exceptions
+
+class BadRequestException(AppException):
+    def __init__(self, detail: str = "Bad request"):
+        super().__init__(detail, status.HTTP_400_BAD_REQUEST)
+
 # Auth exceptions
 class InvalidCredentialsException(AppException):
     def __init__(self, detail: str = "Invalid email or password"):

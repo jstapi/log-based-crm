@@ -21,6 +21,7 @@ from app.schemas.organization import (
     OrganizationCreate,
     OrganizationResponse,
     OrganizationUpdate,
+    RoleResponse,
 )
 from app.services.organization import OrganizationService
 from app.services.permission import PermissionService
@@ -36,10 +37,6 @@ def build_org_response(org) -> OrganizationResponse:
     Explicit DTO mapping.
 
     Do not return ORM entities directly from endpoints.
-    This prevents:
-    - lazy loading issues
-    - MissingGreenlet
-    - accidental serialization of relationships
     """
 
     return OrganizationResponse(
@@ -310,4 +307,19 @@ async def get_org_members(
     return [
         MemberResponse.from_membership(membership)
         for membership in memberships
+    ]
+
+@router.get("/{org_id}/roles", response_model=List[RoleResponse])
+async def get_org_roles(
+    org_id: UUID,
+    _: None = Depends(require_permission("role:view")),
+    uow: UnitOfWork = Depends(get_uow),
+):
+    service = OrganizationService(uow)
+
+    roles = await service.get_org_roles(org_id)
+
+    return [
+        RoleResponse.from_role(role)
+        for role in roles
     ]

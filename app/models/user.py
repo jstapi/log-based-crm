@@ -30,3 +30,4 @@ class User(Base):
     notes: Mapped[List["Note"]] = relationship(back_populates="author", cascade="all, delete-orphan")
     activities: Mapped[List["Activity"]] = relationship(back_populates="user", cascade="save-update, merge")
     tasks: Mapped[List["Task"]] = relationship(back_populates="assignee")
+    invites: Mapped[List["Invite"]] = relationship(back_populates="user", cascade="save-update, merge")

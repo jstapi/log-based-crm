@@ -10,6 +10,7 @@ from app.models.activity import Activity
 from app.models.organization import Organization
 from app.models.organization_member import OrganizationMember
 from app.models.role import Role
+from app.models.invite import Invite
 
 __all__ = [
     "Base",
@@ -24,4 +25,5 @@ __all__ = [
     "Organization",
     "Role",
     "OrganizationMember",
+    "Invite",
 ]

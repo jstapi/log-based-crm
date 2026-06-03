@@ -5,6 +5,7 @@ from app.core.exceptions import NotFoundException, AppException, ForbiddenExcept
 from app.core.permissions import ALL_PERMISSIONS, PERM_ORG_UPDATE, PERM_ORG_DELETE
 from app.db.uow import UnitOfWork
 from app.models.organization import Organization
+from app.models.role import Role
 from app.schemas.organization import OrganizationCreate
 from app.services.permission import PermissionService
 from app.utils.slug import generate_unique_slug
@@ -166,3 +167,7 @@ class OrganizationService:
             if org:
                 orgs.append(org)
         return orgs
+    
+    async def get_org_roles(self, org_id: UUID) -> List[Role]:
+        """Return all roles of an organization."""
+        return await self.uow.roles.list_by_organization_id(org_id)

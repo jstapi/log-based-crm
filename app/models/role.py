@@ -28,3 +28,4 @@ class Role(Base):
 
     organization = relationship("Organization", back_populates="roles")
     members = relationship("OrganizationMember", back_populates="role")
+    invites = relationship("Invite", back_populates="role", cascade="all, delete-orphan")
